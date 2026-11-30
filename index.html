@@ -7,20 +7,20 @@
 <meta name="description" content="Psicóloga online y próximamente presencial en Cáceres. Terapia para sanar heridas del pasado y volver a conectar con tus emociones, vínculos y tu verdadera esencia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
-/* VOICE  cercano, sereno y natural: el kit Umbral convertido en web
+/* VOICE  cercano, sereno y natural: el kit Umbral convertido en web, más luminoso
    IDEA   un cuaderno editorial impreso en papel crema: títulos enormes, notas al margen, filos finos
-   PICTURE fotografía de película a sangre que se funde con el papel (pradera con puerta, ventana, lago)
+   PICTURE la foto de Cristina en la portada y fotografía de película a sangre (pradera con puerta, ventana, lago)
    COLOUR papel crema dominante, azul pizarra para la tipografía, salvia y cielo de apoyo
-   TYPE   Instrument Serif para los títulos enormes, Newsreader para titulares y citas, DM Sans para texto
+   TYPE   Pinyon Script en el logo, Instrument Serif en el lema, Newsreader para titulares y citas, DM Sans para texto
    LAYOUT fila de metadatos arriba de cada bloque, columnas con nota en cursiva separada por filo vertical */
 :root{color-scheme:light;
-  --papel:#F2EFE5;--papel2:#ECE8DC;--blanco:#FBFAF5;--cielo:#D1E7F1;--niebla:#DCE5E8;
+  --papel:#F8F6F0;--papel2:#EFF5F8;--blanco:#FFFEFB;--azul:#EAF2F6;--cielo:#D1E7F1;--niebla:#DCE5E8;
   --lago:#497D9D;--honda:#365C74;--pizarra:#4E6A80;--tinta:#2C4D62;--salvia:#7E9475;--suave:#6F8796;
   --filo:rgba(54,92,116,.2);
   --display:"Instrument Serif","Times New Roman",serif;--serif:"Newsreader",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;
-  --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .36 0 0 0 0 .38 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .36 0 0 0 0 .38 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--papel) var(--grano);color:var(--tinta);font:300 17px/1.65 var(--sans);overflow-x:clip}
@@ -34,8 +34,6 @@ h2{font-size:clamp(34px,4.2vw,54px);line-height:1.06}
 h3{font-size:clamp(22px,2vw,26px);line-height:1.2}
 .meta{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--suave);padding-bottom:14px;border-bottom:1px solid var(--filo)}
 .meta span:nth-child(2){text-align:center}.meta span:last-child{text-align:right}
-.gigante{font:400 clamp(72px,15.5vw,224px)/.86 var(--display);color:var(--pizarra);letter-spacing:-.01em;text-transform:uppercase;margin:clamp(18px,3vw,36px) 0 0}
-.titular{font:400 clamp(52px,8vw,118px)/.9 var(--display);color:var(--pizarra);text-transform:uppercase;margin:clamp(16px,2.6vw,30px) 0 0}
 .etiqueta{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--salvia);margin:0 0 16px}
 .nota{font:italic 300 clamp(19px,1.6vw,22px)/1.35 var(--serif);color:var(--lago);border-left:1px solid var(--filo);padding-left:22px;max-width:22ch;margin:0}
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 26px;border-radius:999px;font:400 15px/1 var(--serif);font-style:italic;text-decoration:none;transition:background .25s,color .25s}
@@ -50,26 +48,35 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* cabecera */
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--papel) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--filo)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:74px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 25px/1 var(--serif);color:var(--honda);white-space:nowrap}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:400 34px/1 "Pinyon Script",cursive;color:var(--honda);white-space:nowrap;padding-top:4px}
 .logo img{height:44px;width:auto;mix-blend-mode:multiply}
-.logo i{color:var(--salvia)}
+.logo i{font-style:normal;color:var(--lago)}
 nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:13px;letter-spacing:.04em}
 nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
 nav a:hover,nav a[aria-current]{border-color:var(--salvia)}
 .menu-btn{display:none;background:none;border:1px solid var(--filo);border-radius:999px;width:46px;height:46px;color:var(--honda);cursor:pointer}
 .bar .btn{min-height:42px;padding:0 20px;font-size:14px}
 
-/* portada */
-.hero{padding-top:clamp(28px,4vw,48px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,80px);align-items:start;margin-top:clamp(22px,3vw,36px)}
-.hero h1{font-size:clamp(36px,4.6vw,62px);line-height:1.02}
-.hero .sub{font-size:clamp(17px,1.4vw,19px);margin:22px 0 30px;max-width:46ch}
-.hero .nota{margin-top:8px}
+/* portada: foto de Cristina fundida con el papel, como su web actual */
+.hero{position:relative;min-height:min(86vh,800px);display:flex;align-items:center;background:var(--papel);overflow:hidden}
+.hero-foto{position:absolute;inset:0 auto 0 0;width:58%}
+.hero-foto img{width:100%;height:100%;object-fit:cover;object-position:28% 30%}
+.hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 35%,color-mix(in srgb,var(--papel) 70%,transparent) 72%,var(--papel) 100%),linear-gradient(transparent 75%,color-mix(in srgb,var(--papel) 60%,transparent))}
+.hero-in{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-block:clamp(48px,7vw,96px)}
+.hero-txt{grid-column:2;padding-left:clamp(0px,2vw,24px)}
+.hero h1{font-size:clamp(40px,4.8vw,66px);line-height:1.02}
+.hero h1 em{display:block;color:var(--lago)}
+.hero .sub{font-size:clamp(17px,1.4vw,19px);margin:20px 0 30px;max-width:42ch}
+.hero .nota{margin-top:40px}
 .hero .nota cite{display:block;font:500 11px/1 var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--suave);margin-top:14px}
-.sangre{position:relative;margin:clamp(36px,4vw,56px) 0 0;height:clamp(380px,52vw,720px);overflow:hidden}
-.sangre img{width:100%;height:100%;object-fit:cover;object-position:55% 62%}
-.sangre::before{content:"";position:absolute;inset:0 0 auto 0;height:28%;background:linear-gradient(var(--papel),color-mix(in srgb,var(--papel) 0%,transparent));z-index:1}
-.sangre figcaption{position:absolute;right:max(5vw,18px);bottom:26px;z-index:2;font:500 10px/1.7 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff;text-align:right;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.hero-sello{position:absolute;left:max(5vw,18px);bottom:28px;z-index:2;font:500 10px/1.7 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+/* pradera con el lema */
+.pradera{position:relative;height:clamp(460px,56vw,760px);overflow:hidden;margin:0}
+.pradera img{width:100%;height:100%;object-fit:cover;object-position:55% 100%}
+.pradera::before{content:"";position:absolute;inset:0 0 auto;height:45%;background:linear-gradient(var(--azul),transparent);z-index:1}
+.pradera .lema{position:absolute;inset:clamp(28px,4vw,56px) 0 auto;z-index:2;text-align:center;padding:0 18px}
+.pradera .lema p{font:400 clamp(38px,5vw,72px)/1 var(--display);color:var(--pizarra);margin:0 auto 22px;max-width:16ch}
+.pradera .lema i{color:var(--lago)}
 
 /* nace */
 .nace{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center;margin-top:clamp(36px,5vw,64px)}
@@ -78,10 +85,10 @@ nav a:hover,nav a[aria-current]{border-color:var(--salvia)}
 .lead{font:400 clamp(26px,2.6vw,36px)/1.22 var(--serif);color:var(--honda);max-width:24ch;margin:0 0 26px;letter-spacing:-.01em}
 
 /* quizá: maquetación «tensión» del kit */
-.tension{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch;min-height:640px}
+.tension{background:var(--azul) var(--grano);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch;min-height:640px}
 .tension .foto{position:relative;overflow:hidden}
 .tension .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 50%}
-.tension .foto::after{content:"";position:absolute;inset:0 0 0 auto;width:40%;background:linear-gradient(90deg,transparent,var(--papel))}
+.tension .foto::after{content:"";position:absolute;inset:0 0 0 auto;width:40%;background:linear-gradient(90deg,transparent,var(--azul))}
 .tension .texto{padding:clamp(48px,6vw,96px) max(5vw,18px) clamp(48px,6vw,96px) clamp(24px,4vw,64px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,3vw,48px);align-items:start}
 .quiza{list-style:none;margin:0;padding:0;text-align:center}
 .quiza li{padding:24px 0;border-bottom:1px solid var(--filo)}
@@ -90,9 +97,6 @@ nav a:hover,nav a[aria-current]{border-color:var(--salvia)}
 .quiza p{margin:0 auto;max-width:52ch;font-size:16px}
 .cierre{text-align:center;margin-top:28px}
 .cierre p{margin:0 auto 0;max-width:54ch;font:300 17px/1.6 var(--serif);color:var(--tinta)}
-.lema{text-align:center;padding:clamp(56px,7vw,96px) 0 0}
-.lema p{font:400 clamp(40px,5.6vw,80px)/1 var(--display);color:var(--pizarra);margin:0 auto 30px;max-width:16ch}
-.lema i{color:var(--lago)}
 
 /* ayuda: sistema del kit con iconos en círculo */
 .cabeza{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;margin:clamp(30px,4vw,48px) 0 clamp(40px,5vw,60px)}
@@ -107,7 +111,7 @@ nav a:hover,nav a[aria-current]{border-color:var(--salvia)}
 /* modalidades */
 .modos-intro{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:end;margin:clamp(30px,4vw,48px) 0 clamp(36px,4vw,56px)}
 .modos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
-.modo{background:var(--blanco);border:1px solid var(--filo);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 50px -44px rgba(44,77,98,.6)}
+.modo{background:var(--papel);border:1px solid var(--filo);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 50px -44px rgba(44,77,98,.6)}
 .modo img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .modo .cuerpo{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;flex:1}
 .modo h3{font-size:clamp(28px,2.6vw,36px);margin-bottom:16px}
@@ -118,7 +122,8 @@ nav a:hover,nav a[aria-current]{border-color:var(--salvia)}
 .modo .pie{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px}
 
 /* opiniones */
-.voces{background:var(--papel2) var(--grano)}
+.voces{background:var(--azul) var(--grano)}
+.blanco{background:var(--blanco)}
 .voces-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:clamp(30px,4vw,48px) 0 40px;flex-wrap:wrap}
 .ctrl{display:flex;gap:10px}
 .ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--filo);background:var(--blanco);color:var(--pizarra);cursor:pointer;font-size:18px}
@@ -160,10 +165,10 @@ form .btn{border:0;cursor:pointer;justify-self:start}
 /* pie */
 footer{border-top:1px solid var(--filo);padding:56px 0 34px;font-size:15px}
 .pie-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
-.pie-logo{display:flex;align-items:center;gap:12px;font:400 30px/1 var(--serif);color:var(--honda)}
-.pie-logo i{color:var(--salvia)}
+.pie-logo{display:flex;align-items:center;gap:12px;font:400 40px/1 "Pinyon Script",cursive;color:var(--honda)}
+.pie-logo i{font-style:normal;color:var(--lago)}
 .pie-logo img{width:56px;mix-blend-mode:multiply}
-.pie-logo small{display:block;font:500 10px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--suave);margin-top:8px}
+.pie-logo small{display:block;font:500 10px/1.4 var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--suave);margin-top:8px}
 footer h4{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--salvia);margin:8px 0 18px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 footer a{text-decoration:none}footer a:hover{text-decoration:underline}
@@ -186,12 +191,17 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   .cabeza{grid-template-columns:minmax(0,1fr)}
   .meta{grid-template-columns:1fr 1fr}.meta span:nth-child(2){display:none}
   .tension .foto{height:420px}
-  .tension .foto::after{inset:auto 0 0 0;width:auto;height:40%;background:linear-gradient(transparent,var(--papel))}
+  .tension .foto::after{inset:auto 0 0 0;width:auto;height:40%;background:linear-gradient(transparent,var(--azul))}
   .tension .texto{grid-template-columns:minmax(0,1fr);padding-top:24px}
   .tension .nota{order:-1}
   .pilares,.modos{grid-template-columns:minmax(0,1fr)}
   .pie-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sangre{margin-top:10px}
+  .hero{display:block;min-height:0}
+  .hero-foto{position:relative;width:100%;height:62vh;min-height:380px}
+  .hero-foto::after{background:linear-gradient(transparent 55%,var(--papel))}
+  .hero-in{grid-template-columns:minmax(0,1fr);padding-top:0;margin-top:-40px}
+  .hero-txt{grid-column:1;padding:0}
+  .hero-sello{display:none}
 }
 @media (max-width:600px){
   body{font-size:16px}
@@ -205,7 +215,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#inicio" aria-label="Psicalma el alma, inicio"><img src="img/emblema-linea.png" alt="">Psicalma <i>el alma</i></a>
+    <a class="logo" href="#inicio" aria-label="Psicalma el alma, inicio"><img src="img/emblema-azul.png" alt="">Psicalma <i>el alma</i></a>
     <nav id="menu" aria-label="Principal">
       <ul>
         <li><a href="#inicio" aria-current="page">Inicio</a></li>
@@ -227,36 +237,29 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 
   <!-- PORTADA -->
   <section class="hero">
-    <div class="wrap">
-      <div class="meta"><span>Psicalma el alma</span><span>Psicóloga online · Cristina Rosa Gil</span><span>Online · Cáceres</span></div>
-      <div class="gigante" aria-hidden="true">Psicalma</div>
-      <div class="hero-grid">
-        <div>
-          <h1>Terapia para sanar heridas del pasado.</h1>
-          <p class="sub">Y volver a conectar con tus emociones, vínculos y tu verdadera esencia.</p>
-          <div class="acciones">
-            <a class="btn btn-p" href="https://www.doctoralia.es/cristina-rosa-gil/psicologo/madrid">Reserva tu cita aquí <svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
-            <a class="btn btn-s" href="https://wa.me/34685012492">Escríbeme por WhatsApp</a>
-          </div>
+    <div class="hero-foto"><img src="img/cristina-terraza-hero.jpg" alt="Cristina Rosa Gil, psicóloga, sentada en un sillón de mimbre en su terraza"></div>
+    <p class="hero-sello">Online · Próximamente en Cáceres</p>
+    <div class="wrap hero-in">
+      <div class="hero-txt">
+        <p class="etiqueta">Psicóloga online · Cristina Rosa Gil</p>
+        <h1>Terapia para sanar heridas del pasado <em>y volver a conectar.</em></h1>
+        <p class="sub">Con tus emociones, tus vínculos y tu verdadera esencia.</p>
+        <div class="acciones">
+          <a class="btn btn-p" href="https://www.doctoralia.es/cristina-rosa-gil/psicologo/madrid">Reserva tu cita aquí <svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
+          <a class="btn btn-s" href="https://wa.me/34685012492">Escríbeme por WhatsApp</a>
         </div>
         <blockquote class="nota">«No soy lo que me pasó. Soy lo que elijo ser.»<cite>Carl Jung</cite></blockquote>
       </div>
     </div>
-    <figure class="sangre">
-      <img src="img/umbral-pradera.jpg" alt="Una mujer de blanco camina por una pradera hacia una puerta de madera abierta junto a un olivo">
-      <figcaption>Psicóloga online<br>Próximamente en Cáceres</figcaption>
-    </figure>
   </section>
 
   <!-- UN ESPACIO PARA PARAR -->
-  <section class="band">
+  <section class="band blanco">
     <div class="wrap">
-      <div class="meta"><span>Psicalma el alma · 01</span><span>Un espacio para ti</span><span>Mente · cuerpo · emoción</span></div>
-      <div class="titular rev">Un espacio para parar</div>
-      <div class="nace">
+      <div class="nace" style="margin-top:0">
         <div class="arco rev"><img src="img/cristina-olivo.jpg" alt="Cristina Rosa Gil, psicóloga, apoyada en un olivo en el campo"></div>
         <div class="rev">
-          <p class="etiqueta">Psicalma el alma</p>
+          <p class="etiqueta">Un espacio para parar</p>
           <p class="lead">Psicalma el alma nace de la necesidad de crear un espacio en el que parar y alejarse del estrés y el bullicio del día a día.</p>
           <p>Sea lo que sea que necesites, quiero que entiendas que aquí encontrarás un espacio donde serás más que un síntoma. Aquí seremos simplemente dos almas que se han encontrado en el camino para poder ayudarte a sanar y superar eso que te preocupa.</p>
           <div class="acciones" style="margin-top:26px"><a class="btn btn-p" href="https://www.doctoralia.es/cristina-rosa-gil/psicologo/madrid">Reserva tu cita aquí</a></div>
@@ -279,15 +282,14 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
       <p class="nota">Aquí serás más que un síntoma.</p>
     </div>
   </section>
-  <div class="wrap lema rev">
-    <p>Porque <i>(p)si calma el alma,</i> es tu sitio.</p>
-    <a class="btn btn-s" href="https://wa.me/34685012492">Contacta conmigo</a>
-  </div>
+  <figure class="pradera">
+    <img src="img/umbral-pradera.jpg" alt="Una mujer de blanco camina por una pradera hacia una puerta de madera abierta junto a un olivo">
+    <div class="lema rev"><p>Porque <i>(p)si calma el alma,</i> es tu sitio.</p><a class="btn btn-p" href="https://wa.me/34685012492">Contacta conmigo</a></div>
+  </figure>
 
   <!-- CÓMO TE PUEDO AYUDAR -->
   <section class="band">
     <div class="wrap">
-      <div class="meta"><span>Psicalma el alma · 02</span><span>Mi enfoque</span><span>Visión integral</span></div>
       <div class="cabeza">
         <h2 class="rev">¿Cómo te puedo ayudar?</h2>
         <p class="nota">Cuerpo, mente y emoción, con especial cuidado de lo emocional.</p>
@@ -314,9 +316,8 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   </section>
 
   <!-- MODALIDADES -->
-  <section class="band" id="terapias" style="padding-top:0">
+  <section class="band blanco" id="terapias">
     <div class="wrap">
-      <div class="meta"><span>Psicalma el alma · 03</span><span>Modalidades</span><span>Online · presencial</span></div>
       <div class="modos-intro">
         <h2 class="rev">¿Qué tipo de terapia te va mejor?</h2>
         <div>
@@ -361,7 +362,6 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   <!-- OPINIONES -->
   <section class="band voces" aria-label="Opiniones">
     <div class="wrap">
-      <div class="meta"><span>Psicalma el alma · 04</span><span>Opiniones</span><span>Doctoralia</span></div>
       <div class="voces-head">
         <h2>Lo que dicen de nosotros</h2>
         <div class="ctrl">
@@ -374,9 +374,8 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   </section>
 
   <!-- SOBRE MÍ -->
-  <section class="band">
+  <section class="band blanco">
     <div class="wrap">
-      <div class="meta"><span>Psicalma el alma · 05</span><span>Sobre mí</span><span>Cristina Rosa Gil</span></div>
       <div class="sobre">
         <div class="arco rev"><img src="img/cristina-terraza.jpg" alt="Cristina sentada en un sillón de mimbre junto a su portátil"></div>
         <div class="rev">
@@ -394,7 +393,6 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   <!-- CONTACTO -->
   <section class="band" id="contacto">
     <div class="wrap">
-      <div class="meta"><span>Psicalma el alma · 06</span><span>Contacto</span><span>Sin compromiso</span></div>
       <div class="contacto">
         <div class="rev">
           <h2 style="margin-top:8px">Contacta sin compromiso.</h2>
@@ -431,7 +429,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 <footer>
   <div class="wrap">
     <div class="pie-grid">
-      <div class="pie-logo"><img src="img/emblema-linea.png" alt=""><div>Psicalma <i>el alma</i><small>Cristina Rosa Gil · Psicóloga</small></div></div>
+      <div class="pie-logo"><img src="img/emblema-azul.png" alt=""><div>Psicalma <i>el alma</i><small>Cristina Rosa Gil · Psicóloga</small></div></div>
       <div>
         <h4>¿Dónde estamos?</h4>
         <ul><li>Online</li><li>Próxima apertura presencial en Cáceres</li></ul>
