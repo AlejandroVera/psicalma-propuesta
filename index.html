@@ -49,7 +49,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--papel) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--filo)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:74px}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:400 34px/1 "Pinyon Script",cursive;color:var(--honda);white-space:nowrap;padding-top:4px}
-.logo img{height:44px;width:auto;mix-blend-mode:multiply}
+.logo img{height:52px;width:auto;mix-blend-mode:multiply}
 .logo i{font-style:normal;color:var(--lago)}
 nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:13px;letter-spacing:.04em}
 nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
@@ -161,13 +161,20 @@ textarea{min-height:120px;resize:vertical}
 form .btn{border:0;cursor:pointer;justify-self:start}
 .ok{grid-column:1/-1;font:italic 400 18px/1.4 var(--serif);color:var(--lago);margin:0;min-height:1.4em}
 .muestra{font-size:13px;color:var(--suave);margin-top:12px}
+.rgpd{margin-top:18px;padding:20px 22px;border:1px solid var(--filo);border-radius:8px;background:var(--blanco);font-size:13px;line-height:1.5;color:var(--suave)}
+.rgpd p{margin:0 0 12px;max-width:none}
+.rgpd-tit{font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pizarra)}
+.rgpd dl{display:grid;grid-template-columns:minmax(120px,auto) minmax(0,1fr);gap:8px 18px;margin:0}
+.rgpd dt{font-weight:500;color:var(--pizarra)}
+.rgpd dd{margin:0}
+@media(max-width:600px){.rgpd dl{grid-template-columns:minmax(0,1fr);gap:2px}.rgpd dd{margin-bottom:8px}}
 
 /* pie */
 footer{border-top:1px solid var(--filo);padding:56px 0 34px;font-size:15px}
 .pie-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
 .pie-logo{display:flex;align-items:center;gap:12px;font:400 40px/1 "Pinyon Script",cursive;color:var(--honda)}
 .pie-logo i{font-style:normal;color:var(--lago)}
-.pie-logo img{width:56px;mix-blend-mode:multiply}
+.pie-logo img{width:min(280px,100%);mix-blend-mode:multiply}
 .pie-logo small{display:block;font:500 10px/1.4 var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--suave);margin-top:8px}
 footer h4{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--salvia);margin:8px 0 18px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -207,7 +214,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   body{font-size:16px}
   .modo ul,form{grid-template-columns:minmax(0,1fr)}
   .pie-grid{grid-template-columns:minmax(0,1fr)}
-  .logo{font-size:21px}.logo img{height:36px}
+  .logo img{height:42px}
 }
 </style>
 </head>
@@ -215,7 +222,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#inicio" aria-label="Psicalma el alma, inicio"><img src="img/emblema-azul.png" alt="">Psicalma <i>el alma</i></a>
+    <a class="logo" href="#inicio"><img src="img/logo-psicalma-cabecera.png" alt="Psicalma el alma · Cristina Rosa Gil, psicóloga"></a>
     <nav id="menu" aria-label="Principal">
       <ul>
         <li><a href="#inicio" aria-current="page">Inicio</a></li>
@@ -419,7 +426,19 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
             <button class="btn btn-p" type="submit">Enviar</button>
             <p class="ok" id="ok" role="status"></p>
           </form>
-          <p class="muestra">Formulario de muestra: en WordPress se conectará al formulario de Elementor con la información de protección de datos actual.</p>
+          <div class="rgpd">
+            <p class="rgpd-tit">Protección de datos</p>
+            <p>Reglamento Europeo de Protección de Datos 2016/679 y Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales:</p>
+            <dl>
+              <dt>Responsable</dt><dd>Cristina Rosa Gil</dd>
+              <dt>Finalidad</dt><dd>Mantener una relación comercial (por interés legítimo del responsable, art. 6.1.f RGPD) y el envío de comunicaciones de productos o servicios (por consentimiento del interesado, art. 6.1.a RGPD).</dd>
+              <dt>Conservación de datos</dt><dd>Se conservarán durante no más tiempo del necesario para mantener el fin del tratamiento o mientras existan prescripciones legales que dictaminen su custodia y cuando ya no sea necesario para ello, se suprimirán con medidas de seguridad adecuadas para garantizar la anonimización de los datos o la destrucción total de los mismos.</dd>
+              <dt>Comunicación de datos</dt><dd>No se comunicarán los datos a terceros, salvo obligación legal.</dd>
+              <dt>Derechos</dt><dd>Acceso, rectificación, supresión, limitación, portabilidad, oposición y presentar una reclamación ante la AEPD.</dd>
+              <dt>Información adicional</dt><dd>Puede obtener toda la información adicional y detallada que precise sobre el tratamiento y protección de sus datos personales en la <a href="https://psicalmaelalma.com/politica-de-privacidad-3/">política de privacidad</a>.</dd>
+            </dl>
+          </div>
+          <p class="muestra">Formulario de muestra: en WordPress se conectará al formulario de Elementor.</p>
         </div>
       </div>
     </div>
@@ -429,7 +448,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 <footer>
   <div class="wrap">
     <div class="pie-grid">
-      <div class="pie-logo"><img src="img/emblema-azul.png" alt=""><div>Psicalma <i>el alma</i><small>Cristina Rosa Gil · Psicóloga</small></div></div>
+      <div class="pie-logo"><img src="img/logo-psicalma.png" alt="Psicalma el alma · Cristina Rosa Gil, psicóloga"></div>
       <div>
         <h4>¿Dónde estamos?</h4>
         <ul><li>Online</li><li>Próxima apertura presencial en Cáceres</li></ul>
