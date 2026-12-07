@@ -131,7 +131,7 @@ nav a:hover,nav a[aria-current]{border-color:var(--salvia)}
 
 /* franja del lago */
 .franja{position:relative;height:clamp(200px,24vw,340px);overflow:hidden}
-.franja img{width:100%;height:100%;object-fit:cover}
+.franja img{width:100%;height:100%;object-fit:cover;object-position:14% 50%}
 .franja::before,.franja::after{content:"";position:absolute;inset:0 0 auto;height:30%;background:linear-gradient(var(--papel),transparent);z-index:1}
 .franja::after{inset:auto 0 0;background:linear-gradient(transparent,var(--papel))}
 
@@ -298,3 +298,18 @@ nav .sub a{display:block;padding:8px 0}
   .estudios,.tres,.ventajas,.cuentos,.datos{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:600px){.precios{grid-template-columns:minmax(0,1fr)}}
+
+.tipo-cab{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.tipo-cab .circulo{margin:0;width:68px;height:68px}
+.tipo-cab .circulo svg{width:32px;height:32px}
+.franja picture{display:block;height:100%}
+@media(max-width:600px){.franja{height:360px}.franja img{object-position:55% 40%}}
+@media(max-width:860px){.tipo-cab{flex-direction:row;align-items:center}}
+
+.lema-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--azul) var(--grano);min-height:clamp(420px,42vw,600px)}
+.lema-duo .foto{position:relative;overflow:hidden}
+.lema-duo .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lema-duo .texto{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(40px,6vw,96px) max(5vw,18px) clamp(40px,6vw,96px) clamp(32px,5vw,80px)}
+.lema-duo .texto p{font:400 clamp(38px,4.6vw,66px)/1.02 var(--display);color:var(--pizarra);margin:0 0 28px;max-width:14ch}
+.lema-duo .texto i{color:var(--lago)}
+@media(max-width:860px){.lema-duo{grid-template-columns:minmax(0,1fr)}.lema-duo .foto{height:62vw;min-height:300px}}

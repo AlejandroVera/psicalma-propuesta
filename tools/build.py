@@ -133,9 +133,14 @@ def botones(*pares):
     return '<div class="acciones">' + "".join(out) + '</div>'
 
 
-def lema(texto_html, img="img/umbral-pradera.jpg", alt="", boton=("Contacta conmigo", WHATSAPP)):
+def lema(texto_html, img="img/umbral-pradera.jpg", alt="", boton=("Contacta conmigo", WHATSAPP), pos="55% 100%", duo=False):
+    if duo:
+        return f'''  <section class="lema-duo">
+    <div class="foto"><img src="{img}" alt="{alt}" style="object-position:{pos}"></div>
+    <div class="texto rev"><p>{texto_html}</p><a class="btn btn-p" href="{boton[1]}">{boton[0]}</a></div>
+  </section>'''
     return f'''  <figure class="pradera">
-    <img src="{img}" alt="{alt}">
+    <img src="{img}" alt="{alt}" style="object-position:{pos}">
     <div class="lema rev"><p>{texto_html}</p><a class="btn btn-p" href="{boton[1]}">{boton[0]}</a></div>
   </figure>'''
 
@@ -224,6 +229,15 @@ def bloque_texto(etiqueta, h2, html, img, alt, invertido=False, fondo="blanco", 
   </section>'''
 
 
+IC.update({
+ "integradora": '<circle cx="11" cy="13" r="7"/><circle cx="19" cy="13" r="7"/><circle cx="15" cy="20" r="7"/>',
+ "emdr": '<path d="M3 15c3-5 7-8 12-8s9 3 12 8c-3 5-7 8-12 8s-9-3-12-8Z"/><circle cx="15" cy="15" r="3.5"/><path d="M5 26h4M21 26h4M7 24l-2 2 2 2M23 24l2 2-2 2"/>',
+ "ifs": '<circle cx="15" cy="7" r="3"/><circle cx="7" cy="18" r="3"/><circle cx="23" cy="18" r="3"/><path d="M13 9.5 9 15.5M17 9.5l4 6M10 18h10"/><circle cx="15" cy="15" r="13" stroke-dasharray="2 3"/>',
+ "corazon": '<path d="M15 26C7 19.5 3 15 3 9.5a6 6 0 0 1 12-1.5 6 6 0 0 1 12 1.5C27 15 23 19.5 15 26Z"/><path d="M9 14h3l2-3 2 6 2-3h3"/>',
+ "loto": '<path d="M15 24c-3-3-4-7-0-14 4 7 3 11 0 14Z"/><path d="M15 24c-5 0-9-3-10-8 5 0 8 2 10 8Z"/><path d="M15 24c5 0 9-3 10-8-5 0-8 2-10 8Z"/><path d="M5 27h20"/>',
+})
+TIPO_ICONO = {"terapia-integradora": "integradora", "emdr": "emdr", "ifs": "ifs", "emocion": "corazon", "mindfulness": "loto"}
+
 TIPOS = [
  ("Terapia integradora", "terapia-integradora", [
    "La terapia integradora busca combinar diferentes enfoques, técnicas y modelos de terapia psicológica (cognitivo-conductual, tercera generación, humanista, psicoanálisis…), de tal forma que pueda adaptarse más y mejor a las necesidades específicas de cada persona que viene a consulta.",
@@ -250,7 +264,7 @@ def lista_tipos():
     filas = []
     for i, (t, ancla, ps) in enumerate(TIPOS):
         filas.append(f'''<article class="tipo rev" id="{ancla}">
-          <h3>{t}</h3>
+          <div class="tipo-cab">{icono(TIPO_ICONO[ancla])}<h3>{t}</h3></div>
           <div>{"".join(f"<p>{p}</p>" for p in ps)}
           <a class="enlace" href="{DOCTORALIA}">Reserva aquí tu sesión {FLECHA}</a></div>
         </article>''')
@@ -283,8 +297,8 @@ def p_sobre_mi():
     est = "".join(f'<li class="rev"><h3>{t}</h3><p>{c}</p></li>' for t, c in estudios)
     cuerpo = "\n".join([
         c,
-        bloque_texto("Mi camino", "Una vocación que no ha dejado de crecer.", historia, "img/cristina-olivo.jpg", "Cristina junto a un olivo", fondo="blanco", pos="62% 30%"),
-        lema("Dejar de sobrevivir y <i>empezar a vivir.</i>", boton=("Reserva aquí tu cita", DOCTORALIA)),
+        bloque_texto("Mi camino", "Una vocación que no ha dejado de crecer.", historia, "img/cristina-torre.jpg", "Cristina sentada en el campo junto a una pequeña torre encalada", fondo="blanco", pos="44% 40%"),
+        lema("Dejar de sobrevivir y <i>empezar a vivir.</i>", img="img/cristina-puente.jpg", alt="Cristina sonriendo junto a un puente de piedra en el campo", boton=("Reserva aquí tu cita", DOCTORALIA), pos="30% 50%", duo=True),
         bloque_texto("Mi enfoque", "Mi enfoque…", enfoque, "img/cristina-sombrero.jpg", "Cristina sonriendo tras un sombrero de paja", invertido=True, fondo="papel"),
         f'''  <section class="band azul">
     <div class="wrap">
@@ -300,7 +314,7 @@ def p_sobre_mi():
 def p_terapias():
     c = cabecera("Terapias", "¿Qué es la terapia psicológica online?", TERAPIA_INTRO + TERAPIA_TEXTO.replace("\n          ", "")
                  + '<p>En la terapia psicológica online, se tiene en cuenta esto y se adapta a tus necesidades y ritmo de vida para facilitar todo el proceso.</p>',
-                 "img/cristina-lago-libro.jpg", "Cristina leyendo junto a un lago", "55% 40%",
+                 "img/cristina-lago-sonrisa.jpg", "Cristina sonriendo junto a un embalse", "48% 35%",
                  botones(("Contacta conmigo", WHATSAPP)))
     tarjetas = [("terapia-online.html", "img/terapia-online.jpg", "Portátil junto a una ventana con vistas al campo", "Desde casa", "Terapia online", "Flexibilidad, comodidad y confidencialidad sin moverte de casa."),
                 ("terapia-presencial.html", "img/sala-terapia.jpg", "Sala luminosa con dos sillones", "Cara a cara", "Terapia presencial", "Un espacio seguro y libre de distracciones. Próxima apertura en Cáceres."),
@@ -321,11 +335,11 @@ def p_terapias():
         <p style="margin-top:18px">Combino diferentes enfoques para adaptarme a tu historia y a tu momento:</p>
         <ul class="lista-hoja">{tipos_resumen}</ul>
         {botones(("Ver tipos de terapia", "tipos-de-terapia.html"))}</div>
-      <div class="arco rev"><img src="img/manos-te.jpg" alt="Manos sujetando una taza de té junto a la ventana"></div>
+      <div class="arco rev"><img src="img/cristina-zarzas.jpg" alt="Cristina acariciando unas zarzas en un camino de campo" style="object-position:48% 40%"></div>
     </div>
   </section>''',
         en_que_ayudo(AYUDA_TERAPIAS, "azul"),
-        lema("Porque <i>(p)si calma el alma,</i> es tu sitio.")])
+        lema("Porque <i>(p)si calma el alma,</i> es tu sitio.", img="img/cristina-lago-mirando.jpg", alt="Cristina mirando el agua junto a un embalse", pos="45% 50%", duo=True)])
     return pagina("terapias.html", "Terapias | Psicalma el alma · Psicóloga online",
                   "Terapia psicológica online y presencial con Cristina Rosa Gil: integradora, EMDR, IFS, focalizada en la emoción y mindfulness.", cuerpo)
 
@@ -352,7 +366,7 @@ def p_online():
       {v}
       <div class="centro">{botones(("Contacta conmigo", WHATSAPP))}</div>
     </div>
-  </section>''', pr, lema("Un momento <i>para ti.</i>", boton=("Reserva tu cita aquí", DOCTORALIA))])
+  </section>''', pr, lema("Un momento <i>para ti.</i>", img="img/cristina-lago-sonrisa.jpg", alt="Cristina sonriendo junto a un embalse", boton=("Reserva tu cita aquí", DOCTORALIA), pos="50% 50%", duo=True)])
     return pagina("terapia-online.html", "Terapia online | Psicalma el alma · Psicóloga online",
                   "Terapia psicológica online con Cristina Rosa Gil: flexibilidad, comodidad y confidencialidad. Precios y bonos de sesiones.", cuerpo)
 
@@ -400,13 +414,13 @@ def p_tipos():
     c = cabecera("Tipos de terapia", "¿Qué tipo de terapia se adapta más a ti?",
                  '<p class="lead">Cada persona cuenta con una situación, historia y complejidad única que debe ser entendida y respetada en todo momento.</p>'
                  '<p>Por eso combino diferentes enfoques para adaptarme a lo que necesitas.</p>',
-                 "img/ventana-calma.jpg", "Mujer sentada en la cama mirando por la ventana", "45% 50%",
+                 "img/cristina-pilar.jpg", "Cristina apoyada en un pilar de ladrillo en un patio de piedra", "50% 30%",
                  botones(("Reserva aquí tu sesión", DOCTORALIA), ("Contacta conmigo", WHATSAPP)))
     cuerpo = "\n".join([c, f'''  <section class="band blanco">
     <div class="wrap">
       {lista_tipos()}
     </div>
-  </section>''', lema("Porque <i>(p)si calma el alma,</i> es tu sitio."),
+  </section>''', lema("Porque <i>(p)si calma el alma,</i> es tu sitio.", img="img/cristina-zarzas.jpg", alt="Cristina acariciando unas zarzas en un camino de campo", pos="52% 50%", duo=True),
         en_que_ayudo(AYUDA_TIPOS, "azul")])
     return pagina("tipos-de-terapia.html", "Tipos de terapia | Psicalma el alma",
                   "Terapia integradora, EMDR informada en trauma y apego, IFS, terapia focalizada en la emoción y basada en mindfulness.", cuerpo)
@@ -478,7 +492,7 @@ def p_faq():
                  '<p>En esta sección he recogido las preguntas que más suelen surgir, para que encuentres las respuestas que necesitas de forma fácil y rápida. Sé que, a veces, surgen dudas o inquietudes y quiero que sepas que estoy aquí para ayudarte en todo momento.</p>'
                  '<p>Aquí te cuento un poco sobre cómo trabajo, mis servicios y todo lo que necesitas saber para sentirte más tranquilx. Si algo no está claro o tienes cualquier otra pregunta, no dudes en contactarme.</p>'
                  '<p class="destacado-frase">Estoy para acompañarte en cada paso del proceso.</p>',
-                 "img/manos-te.jpg", "Manos sujetando una taza de té junto a la ventana", "50% 50%")
+                 "img/cristina-torre.jpg", "Cristina sentada en el campo junto a una pequeña torre encalada", "44% 40%")
     items = "".join(f'<details class="rev"><summary>{q}</summary><div>{"".join(p if p.startswith("<ul>") else f"<p>{p}</p>" for p in ps)}</div></details>' for q, ps in FAQ)
     cuerpo = "\n".join([c, f'''  <section class="band blanco">
     <div class="wrap faq">{items}</div>
@@ -497,7 +511,7 @@ def p_contacto(form_html):
     c = cabecera("Contacto", "Contacta sin compromiso.",
                  '<p class="lead">Cuéntame un poco sobre ti y te responderé por mail.</p>'
                  '<p>Si lo prefieres, también puedes reservar directamente tu cita o escribirme por WhatsApp.</p>',
-                 "img/cristina-terraza.jpg", "Cristina sentada en un sillón de mimbre en su terraza", "30% 35%",
+                 "img/cristina-puente.jpg", "Cristina sonriendo junto a un puente de piedra en el campo", "36% 40%",
                  botones(("Reserva tu cita aquí", DOCTORALIA), ("WhatsApp · 685 012 492", WHATSAPP)))
     extra = '''<div class="rgpd" style="margin-top:14px">
             <p class="rgpd-tit">Información sobre este formulario</p>
@@ -516,7 +530,7 @@ def p_contacto(form_html):
         <p class="etiqueta">Escríbeme</p>
         <h2>Cuéntame qué te trae por aquí.</h2>
         <p style="margin-top:18px">Para cumplir con la Ley de Protección de Datos y que tus datos estén a salvo (me importa muchísimo este tema), debes leer y aceptar mi <a href="https://psicalmaelalma.com/politica-de-privacidad-3/">política de privacidad</a>.</p>
-        <div class="arco" style="max-width:340px;margin-top:30px"><img src="img/manos-te.jpg" alt="Manos sujetando una taza de té"></div>
+        <div class="arco" style="max-width:340px;margin-top:30px"><img src="img/cristina-lago-mirando.jpg" alt="Cristina mirando el agua junto a un embalse" style="object-position:50% 40%"></div>
       </div>
       <div>
         {form_html}
