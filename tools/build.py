@@ -285,7 +285,7 @@ def p_sobre_mi():
     c = cabecera("Sobre mí", "Sobre mí…",
                  '<p class="lead">Desde muy pequeña, mi curiosidad me ha llevado siempre a querer obtener respuestas sobre cómo funciona el mundo.</p>'
                  '<p>Esto, unido a la satisfacción que sentía al ayudar y cuidar de las personas, crearon el cóctel perfecto para que a mis 16 años encontrara mi camino: «Mamá, quiero ser psicóloga».</p>',
-                 "img/cristina-banco.jpg", "Cristina Rosa Gil leyendo un libro en un banco junto al agua", "40% 40%",
+                 "img/cristina-torre.jpg", "Cristina Rosa Gil sentada en el campo junto a una pequeña torre encalada", "44% 40%",
                  botones(("Reserva aquí tu cita", DOCTORALIA)))
     historia = '''<p>Esta pasión y vocación no hizo más que crecer en el tiempo cuanto más iba descubriendo sobre cómo las emociones, los vínculos, los pensamientos y las conductas, entre otros, van forjando poco a poco las almas de todas y cada una de las personas que habitan este mundo.</p>
           <p>Todo este conocimiento, y mi propio camino de autodescubrimiento y crecimiento personal, me ayudan no solo a acompañarte de la forma más integral posible, sino a entenderte de persona a persona, pues en mi consulta no utilizo nada que no haya probado antes por mí misma para asegurarme de que recibes la mejor atención, herramientas y cuidado posibles.</p>
@@ -297,7 +297,7 @@ def p_sobre_mi():
     est = "".join(f'<li class="rev"><h3>{t}</h3><p>{c}</p></li>' for t, c in estudios)
     cuerpo = "\n".join([
         c,
-        bloque_texto("Mi camino", "Una vocación que no ha dejado de crecer.", historia, "img/cristina-torre.jpg", "Cristina sentada en el campo junto a una pequeña torre encalada", fondo="blanco", pos="44% 40%"),
+        bloque_texto("Mi camino", "Una vocación que no ha dejado de crecer.", historia, "img/cristina-banco.jpg", "Cristina leyendo un libro en un banco junto al agua", fondo="blanco", pos="40% 40%"),
         lema("Dejar de sobrevivir y <i>empezar a vivir.</i>", img="img/cristina-puente.jpg", alt="Cristina sonriendo junto a un puente de piedra en el campo", boton=("Reserva aquí tu cita", DOCTORALIA), pos="30% 50%", duo=True),
         bloque_texto("Mi enfoque", "Mi enfoque…", enfoque, "img/cristina-sombrero.jpg", "Cristina sonriendo tras un sombrero de paja", invertido=True, fondo="papel"),
         f'''  <section class="band azul">
@@ -492,7 +492,7 @@ def p_faq():
                  '<p>En esta sección he recogido las preguntas que más suelen surgir, para que encuentres las respuestas que necesitas de forma fácil y rápida. Sé que, a veces, surgen dudas o inquietudes y quiero que sepas que estoy aquí para ayudarte en todo momento.</p>'
                  '<p>Aquí te cuento un poco sobre cómo trabajo, mis servicios y todo lo que necesitas saber para sentirte más tranquilx. Si algo no está claro o tienes cualquier otra pregunta, no dudes en contactarme.</p>'
                  '<p class="destacado-frase">Estoy para acompañarte en cada paso del proceso.</p>',
-                 "img/cristina-torre.jpg", "Cristina sentada en el campo junto a una pequeña torre encalada", "44% 40%")
+                 "img/cristina-sombrero.jpg", "Cristina sonriendo tras un sombrero de paja", "50% 30%")
     items = "".join(f'<details class="rev"><summary>{q}</summary><div>{"".join(p if p.startswith("<ul>") else f"<p>{p}</p>" for p in ps)}</div></details>' for q, ps in FAQ)
     cuerpo = "\n".join([c, f'''  <section class="band blanco">
     <div class="wrap faq">{items}</div>
@@ -530,7 +530,7 @@ def p_contacto(form_html):
         <p class="etiqueta">Escríbeme</p>
         <h2>Cuéntame qué te trae por aquí.</h2>
         <p style="margin-top:18px">Para cumplir con la Ley de Protección de Datos y que tus datos estén a salvo (me importa muchísimo este tema), debes leer y aceptar mi <a href="https://psicalmaelalma.com/politica-de-privacidad-3/">política de privacidad</a>.</p>
-        <div class="arco" style="max-width:340px;margin-top:30px"><img src="img/cristina-lago-mirando.jpg" alt="Cristina mirando el agua junto a un embalse" style="object-position:50% 40%"></div>
+        <div class="arco" style="max-width:340px;margin-top:30px"><img src="img/manos-te.jpg" alt="Manos sujetando una taza de té junto a la ventana"></div>
       </div>
       <div>
         {form_html}
