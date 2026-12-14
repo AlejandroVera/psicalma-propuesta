@@ -1,5 +1,6 @@
 # Genera las páginas de la propuesta de Psicalma a partir de piezas comunes.
 # Uso: python3 tools/build.py  (desde la raíz del repositorio)
+import json
 import re, pathlib
 
 R = pathlib.Path(__file__).resolve().parent.parent
@@ -84,14 +85,60 @@ FOOTER = f'''<footer>
 </footer>'''
 
 
-def pagina(archivo, titulo, descripcion, cuerpo):
+DOMINIO = "https://psicalmaelalma.com/"
+# Mientras la web es una propuesta en GitHub Pages no debe indexarse (duplicaría la web actual).
+# Al publicarla en el dominio definitivo: PROPUESTA = False y volver a generar.
+PROPUESTA = True
+
+NEGOCIO = {
+  "@context": "https://schema.org",
+  "@type": "Psychologist",
+  "@id": DOMINIO + "#psicalma",
+  "name": "Psicalma el alma · Cristina Rosa Gil",
+  "description": "Psicóloga general sanitaria especializada en trauma y gestión emocional en adultos. Terapia online y próximamente presencial en Cáceres.",
+  "url": DOMINIO,
+  "image": DOMINIO + "img/cristina-terraza-hero.jpg",
+  "logo": DOMINIO + "img/emblema-rosa.png",
+  "telephone": "+34685012492",
+  "email": "info@psicalmaelalma.com",
+  "priceRange": "€€",
+  "address": {"@type": "PostalAddress", "addressLocality": "Cáceres", "addressRegion": "Extremadura", "addressCountry": "ES"},
+  "areaServed": [{"@type": "City", "name": "Cáceres"}, {"@type": "Country", "name": "España"}],
+  "availableService": [{"@type": "MedicalTherapy", "name": n} for n in [
+      "Terapia integradora", "Terapia EMDR informada en trauma y apego", "Terapia IFS (sistemas de familia interna)",
+      "Terapia focalizada en la emoción", "Terapia basada en mindfulness", "Terapia psicológica online"]],
+  "knowsAbout": ["Trauma", "Trauma complejo", "Trauma de apego", "Estrés postraumático", "Regulación emocional",
+                 "Gestión emocional", "Heridas de la infancia", "Ansiedad", "Dependencia emocional", "Autoestima", "EMDR", "IFS"],
+  "founder": {"@type": "Person", "name": "Cristina Rosa Gil", "jobTitle": "Psicóloga general sanitaria"},
+  "sameAs": ["https://www.doctoralia.es/cristina-rosa-gil/psicologo/madrid"],
+}
+
+
+def seo_head(archivo, titulo, descripcion, datos=()):
+    url = DOMINIO + ("" if archivo == "index.html" else archivo)
+    ld = "".join('\n<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>" for d in datos)
+    robots = '<meta name="robots" content="noindex, follow">' if PROPUESTA else '<meta name="robots" content="index, follow">'
+    return f'''<title>{titulo}</title>
+<meta name="description" content="{descripcion}">
+{robots}
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Psicalma el alma">
+<meta property="og:title" content="{titulo}">
+<meta property="og:description" content="{descripcion}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{DOMINIO}img/cristina-terraza-hero.jpg">
+<link rel="icon" href="img/emblema-rosa.png">{ld}'''
+
+
+def pagina(archivo, titulo, descripcion, cuerpo, datos=()):
     return f'''<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{titulo}</title>
-<meta name="description" content="{descripcion}">
+{seo_head(archivo, titulo, descripcion, datos)}
 {FUENTES}
 <link rel="stylesheet" href="css/estilo.css">
 </head>
@@ -236,6 +283,13 @@ IC.update({
  "corazon": '<path d="M15 26C7 19.5 3 15 3 9.5a6 6 0 0 1 12-1.5 6 6 0 0 1 12 1.5C27 15 23 19.5 15 26Z"/><path d="M9 14h3l2-3 2 6 2-3h3"/>',
  "loto": '<path d="M15 24c-3-3-4-7-0-14 4 7 3 11 0 14Z"/><path d="M15 24c-5 0-9-3-10-8 5 0 8 2 10 8Z"/><path d="M15 24c5 0 9-3 10-8-5 0-8 2-10 8Z"/><path d="M5 27h20"/>',
 })
+TIPO_SUB = {
+ "terapia-integradora": "Psicoterapia integradora para adultos",
+ "emdr": "Tratamiento del trauma y el estrés postraumático",
+ "ifs": "Sistemas de familia interna y niña interior",
+ "emocion": "Regulación y gestión emocional",
+ "mindfulness": "Conexión con el cuerpo y las emociones",
+}
 TIPO_ICONO = {"terapia-integradora": "integradora", "emdr": "emdr", "ifs": "ifs", "emocion": "corazon", "mindfulness": "loto"}
 
 TIPOS = [
@@ -264,7 +318,7 @@ def lista_tipos():
     filas = []
     for i, (t, ancla, ps) in enumerate(TIPOS):
         filas.append(f'''<article class="tipo rev" id="{ancla}">
-          <div class="tipo-cab">{icono(TIPO_ICONO[ancla])}<h3>{t}</h3></div>
+          <div class="tipo-cab">{icono(TIPO_ICONO[ancla])}<div><h2 class="tipo-t">{t}</h2><p class="tipo-sub">{TIPO_SUB[ancla]}</p></div></div>
           <div>{"".join(f"<p>{p}</p>" for p in ps)}
           <a class="enlace" href="{DOCTORALIA}">Reserva aquí tu sesión {FLECHA}</a></div>
         </article>''')
@@ -282,7 +336,7 @@ def p_sobre_mi():
                 ("Máster propio de actualización en intervención psicológica y salud mental", "Universidad a Distancia de Madrid (UDIMA)"),
                 ("Experto en Inteligencia Emocional", "Asociación Española de Psicología Sanitaria (AEPSIS)"),
                 ("Intervención Sistémica Interna (IFS)", "ATENEA, Centro de Terapia y Formación Sistémica")]
-    c = cabecera("Sobre mí", "Sobre mí…",
+    c = cabecera("Psicóloga sanitaria en Cáceres y online", "Sobre mí…",
                  '<p class="lead">Desde muy pequeña, mi curiosidad me ha llevado siempre a querer obtener respuestas sobre cómo funciona el mundo.</p>'
                  '<p>Esto, unido a la satisfacción que sentía al ayudar y cuidar de las personas, crearon el cóctel perfecto para que a mis 16 años encontrara mi camino: «Mamá, quiero ser psicóloga».</p>',
                  "img/cristina-torre.jpg", "Cristina Rosa Gil sentada en el campo junto a una pequeña torre encalada", "44% 40%",
@@ -307,12 +361,12 @@ def p_sobre_mi():
       <div class="centro">{botones(("Reserva aquí tu cita", DOCTORALIA))}</div>
     </div>
   </section>'''])
-    return pagina("sobre-mi.html", "Sobre mí | Psicalma el alma · Cristina Rosa Gil",
-                  "Conoce a Cristina Rosa Gil, psicóloga general sanitaria: su camino, su enfoque y su formación en trauma, EMDR, IFS y mindfulness.", cuerpo)
+    return pagina("sobre-mi.html", "Cristina Rosa Gil, psicóloga especialista en trauma | Psicalma el alma",
+                  "Cristina Rosa Gil, psicóloga general sanitaria especializada en trauma y gestión emocional en adultos. Formación en EMDR, IFS, trauma y mindfulness. Online y en Cáceres.", cuerpo, datos=[NEGOCIO])
 
 
 def p_terapias():
-    c = cabecera("Terapias", "¿Qué es la terapia psicológica online?", TERAPIA_INTRO + TERAPIA_TEXTO.replace("\n          ", "")
+    c = cabecera("Terapia psicológica para adultos", "¿Qué es la terapia psicológica?", TERAPIA_INTRO + TERAPIA_TEXTO.replace("\n          ", "")
                  + '<p>En la terapia psicológica online, se tiene en cuenta esto y se adapta a tus necesidades y ritmo de vida para facilitar todo el proceso.</p>',
                  "img/cristina-lago-sonrisa.jpg", "Cristina sonriendo junto a un embalse", "48% 35%",
                  botones(("Contacta conmigo", WHATSAPP)))
@@ -340,12 +394,12 @@ def p_terapias():
   </section>''',
         en_que_ayudo(AYUDA_TERAPIAS, "azul"),
         lema("Porque <i>(p)si calma el alma,</i> es tu sitio.", img="img/cristina-lago-mirando.jpg", alt="Cristina mirando el agua junto a un embalse", pos="45% 50%", duo=True)])
-    return pagina("terapias.html", "Terapias | Psicalma el alma · Psicóloga online",
-                  "Terapia psicológica online y presencial con Cristina Rosa Gil: integradora, EMDR, IFS, focalizada en la emoción y mindfulness.", cuerpo)
+    return pagina("terapias.html", "Terapia psicológica para adultos en Cáceres y online | Psicalma el alma",
+                  "Psicoterapia integradora para adultos online y en Cáceres: trauma, heridas de la infancia, ansiedad, regulación emocional y autoestima, con EMDR, IFS y terapia focalizada en la emoción.", cuerpo, datos=[NEGOCIO])
 
 
 def p_online():
-    c = cabecera("Terapia online", "¿Qué es la terapia psicológica online?", TERAPIA_INTRO + TERAPIA_TEXTO.replace("\n          ", "")
+    c = cabecera("Psicóloga online para adultos", "¿Qué es la terapia psicológica online?", TERAPIA_INTRO + TERAPIA_TEXTO.replace("\n          ", "")
                  + '<p>En la terapia psicológica online, se tiene en cuenta esto y se adapta a tus necesidades y ritmo de vida para facilitar todo el proceso.</p>',
                  "img/terapia-online.jpg", "Portátil sobre una mesa de madera junto a una ventana", "40% 50%",
                  botones(("Reserva tu cita aquí", DOCTORALIA), ("Contacta conmigo", WHATSAPP)))
@@ -367,12 +421,12 @@ def p_online():
       <div class="centro">{botones(("Contacta conmigo", WHATSAPP))}</div>
     </div>
   </section>''', pr, lema("Un momento <i>para ti.</i>", img="img/cristina-lago-sonrisa.jpg", alt="Cristina sonriendo junto a un embalse", boton=("Reserva tu cita aquí", DOCTORALIA), pos="50% 50%", duo=True)])
-    return pagina("terapia-online.html", "Terapia online | Psicalma el alma · Psicóloga online",
-                  "Terapia psicológica online con Cristina Rosa Gil: flexibilidad, comodidad y confidencialidad. Precios y bonos de sesiones.", cuerpo)
+    return pagina("terapia-online.html", "Psicóloga online: terapia para adultos | Psicalma el alma",
+                  "Terapia psicológica online para adultos con Cristina Rosa Gil, psicóloga especialista en trauma y gestión emocional: flexibilidad, comodidad y confidencialidad. Precios y bonos.", cuerpo, datos=[NEGOCIO])
 
 
 def p_presencial():
-    c = cabecera("Terapia presencial", "¿Qué es la terapia psicológica presencial?", TERAPIA_INTRO + TERAPIA_TEXTO.replace("\n          ", "")
+    c = cabecera("Psicóloga en Cáceres · Terapia presencial", "¿Qué es la terapia psicológica presencial?", TERAPIA_INTRO + TERAPIA_TEXTO.replace("\n          ", "")
                  + '<p>En la terapia psicológica presencial, te ofrezco un espacio seguro y libre de distracciones en el que puedas sentir y mostrarte tal cual eres sin miedo al juicio o a ser escuchado por alguien no deseado.</p>',
                  "img/sala-terapia.jpg", "Sala luminosa con dos sillones blancos y ramas de olivo", "45% 50%",
                  '<p class="aviso">Próxima apertura en Cáceres.</p>' + botones(("Reserva tu cita aquí", DOCTORALIA), ("Contacta conmigo", WHATSAPP)))
@@ -394,8 +448,8 @@ def p_presencial():
       <div class="centro">{botones(("Contacta conmigo", WHATSAPP))}</div>
     </div>
   </section>''', pr, datos_contacto("blanco")])
-    return pagina("terapia-presencial.html", "Terapia presencial en Cáceres | Psicalma el alma",
-                  "Terapia psicológica presencial con Cristina Rosa Gil, próxima apertura en Cáceres. Ventajas, precios y bonos de sesiones.", cuerpo)
+    return pagina("terapia-presencial.html", "Psicóloga en Cáceres: terapia presencial para adultos | Psicalma el alma",
+                  "Psicóloga en Cáceres para adultos: terapia presencial de trauma y gestión emocional con Cristina Rosa Gil (próxima apertura). Ventajas, precios y bonos de sesiones.", cuerpo, datos=[NEGOCIO])
 
 
 def datos_contacto(fondo="papel"):
@@ -411,7 +465,7 @@ def datos_contacto(fondo="papel"):
 
 
 def p_tipos():
-    c = cabecera("Tipos de terapia", "¿Qué tipo de terapia se adapta más a ti?",
+    c = cabecera("EMDR, IFS y terapia integradora en Cáceres y online", "¿Qué tipo de terapia se adapta más a ti?",
                  '<p class="lead">Cada persona cuenta con una situación, historia y complejidad única que debe ser entendida y respetada en todo momento.</p>'
                  '<p>Por eso combino diferentes enfoques para adaptarme a lo que necesitas.</p>',
                  "img/cristina-pilar.jpg", "Cristina apoyada en un pilar de ladrillo en un patio de piedra", "50% 30%",
@@ -422,8 +476,8 @@ def p_tipos():
     </div>
   </section>''', lema("Porque <i>(p)si calma el alma,</i> es tu sitio.", img="img/cristina-zarzas.jpg", alt="Cristina acariciando unas zarzas en un camino de campo", pos="52% 50%", duo=True),
         en_que_ayudo(AYUDA_TIPOS, "azul")])
-    return pagina("tipos-de-terapia.html", "Tipos de terapia | Psicalma el alma",
-                  "Terapia integradora, EMDR informada en trauma y apego, IFS, terapia focalizada en la emoción y basada en mindfulness.", cuerpo)
+    return pagina("tipos-de-terapia.html", "Terapia EMDR, IFS y terapia integradora en Cáceres | Psicalma el alma",
+                  "Terapia EMDR para el trauma, IFS (sistemas de familia interna) y niña interior, terapia focalizada en la emoción, mindfulness y psicoterapia integradora para adultos en Cáceres y online.", cuerpo, datos=[NEGOCIO])
 
 
 CUENTOS = [
@@ -462,7 +516,7 @@ def p_cuentos():
     </div>
   </section>''', lema("Porque <i>(p)si calma el alma,</i> es tu sitio.")])
     return pagina("cuentos-para-el-alma.html", "Cuentos para el alma | Psicalma el alma",
-                  "Cuentos para el Alma: relatos protagonizados por Alma, inspirados en historias y reflexiones de terapia, para mirar dentro con calma.", cuerpo)
+                  "Cuentos para el Alma: relatos sobre heridas de la infancia, amor propio, dependencia emocional y bloqueo emocional, inspirados en historias de terapia.", cuerpo)
 
 
 FAQ = [
@@ -487,7 +541,7 @@ FAQ = [
 
 
 def p_faq():
-    c = cabecera("Preguntas frecuentes", "Todo lo que necesitas saber.",
+    c = cabecera("Preguntas frecuentes sobre la terapia", "Todo lo que necesitas saber.",
                  '<p class="lead">Respuestas a tus preguntas más comunes.</p>'
                  '<p>En esta sección he recogido las preguntas que más suelen surgir, para que encuentres las respuestas que necesitas de forma fácil y rápida. Sé que, a veces, surgen dudas o inquietudes y quiero que sepas que estoy aquí para ayudarte en todo momento.</p>'
                  '<p>Aquí te cuento un poco sobre cómo trabajo, mis servicios y todo lo que necesitas saber para sentirte más tranquilx. Si algo no está claro o tienes cualquier otra pregunta, no dudes en contactarme.</p>'
@@ -503,12 +557,15 @@ def p_faq():
       {botones(("Pregunta sin compromiso", WHATSAPP))}
     </div>
   </section>'''])
-    return pagina("preguntas-frecuentes.html", "Preguntas frecuentes | Psicalma el alma",
-                  "Cómo son las sesiones online, cuánto duran y cuestan, cada cuánto hacerlas y qué pasa si necesitas cancelar: respuestas de Cristina Rosa Gil.", cuerpo)
+    return pagina("preguntas-frecuentes.html", "Preguntas frecuentes sobre la terapia psicológica | Psicalma el alma",
+                  "Dudas sobre la terapia psicológica online y en Cáceres: cómo son las sesiones, cuánto duran y cuestan, cada cuánto hacerlas y qué pasa si necesitas cancelar.", cuerpo,
+                  datos=[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                      {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer",
+                       "text": re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", " ".join(ps))).strip()}} for q, ps in FAQ]}])
 
 
 def p_contacto(form_html):
-    c = cabecera("Contacto", "Contacta sin compromiso.",
+    c = cabecera("Pide cita con tu psicóloga en Cáceres u online", "Contacta sin compromiso.",
                  '<p class="lead">Cuéntame un poco sobre ti y te responderé por mail.</p>'
                  '<p>Si lo prefieres, también puedes reservar directamente tu cita o escribirme por WhatsApp.</p>',
                  "img/cristina-puente.jpg", "Cristina sonriendo junto a un puente de piedra en el campo", "36% 40%",
@@ -538,8 +595,13 @@ def p_contacto(form_html):
       </div>
     </div>
   </section>'''])
-    return pagina("contacto.html", "Contacto | Psicalma el alma · Cristina Rosa Gil",
-                  "Contacta sin compromiso con Cristina Rosa Gil, psicóloga online: formulario, WhatsApp 685 01 24 92 e info@psicalmaelalma.com.", cuerpo)
+    return pagina("contacto.html", "Contacto y cita | Psicóloga en Cáceres y online · Psicalma el alma",
+                  "Pide cita con Cristina Rosa Gil, psicóloga especialista en trauma y gestión emocional en Cáceres y online: formulario, WhatsApp 685 01 24 92 o info@psicalmaelalma.com.", cuerpo, datos=[NEGOCIO])
+
+
+INDEX_TITULO = "Psicóloga en Cáceres y online, especialista en trauma | Psicalma el alma"
+INDEX_DESC = ("Cristina Rosa Gil, psicóloga para adultos especializada en trauma y gestión emocional. "
+              "Terapia integradora, EMDR e IFS online y próximamente presencial en Cáceres.")
 
 
 def main():
@@ -562,7 +624,15 @@ def main():
     idx = idx.replace('href="https://psicalmaelalma.com/sobre-mi-psicalma-el-alma/"', 'href="sobre-mi.html"')
     idx = idx.replace('href="https://psicalmaelalma.com/terapia-online/"', 'href="terapia-online.html"')
     idx = idx.replace('href="https://psicalmaelalma.com/terapia-presencial/"', 'href="terapia-presencial.html"')
+    idx = re.sub(r"<title>.*?</title>\n<meta name=\"description\"[^>]*>(\n<meta name=\"robots\".*?)?(?=\n<link rel=\"preconnect\")",
+                 lambda m: seo_head("index.html", INDEX_TITULO, INDEX_DESC, [NEGOCIO]), idx, count=1, flags=re.S)
     (R / "index.html").write_text(idx, encoding="utf-8")
+    paginas = ["", "sobre-mi.html", "terapias.html", "terapia-online.html", "terapia-presencial.html", "tipos-de-terapia.html",
+               "cuentos-para-el-alma.html", "preguntas-frecuentes.html", "contacto.html"]
+    (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{DOMINIO}{x}</loc></url>\n" for x in paginas) + "</urlset>\n", encoding="utf-8")
+    (R / "robots.txt").write_text("User-agent: *\nAllow: /\n"
+        + f"Sitemap: {DOMINIO}sitemap.xml\n", encoding="utf-8")
     # 3) formulario reutilizado en contacto
     f0 = idx.index('<form id="form"'); f1 = idx.index('</form>') + len('</form>')
     r0 = idx.index('<div class="rgpd">'); r1 = idx.index('</dl>', r0) + len('</dl>\n          </div>')

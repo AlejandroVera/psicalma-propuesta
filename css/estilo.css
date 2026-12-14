@@ -313,3 +313,6 @@ nav .sub a{display:block;padding:8px 0}
 .lema-duo .texto p{font:400 clamp(38px,4.6vw,66px)/1.02 var(--display);color:var(--pizarra);margin:0 0 28px;max-width:14ch}
 .lema-duo .texto i{color:var(--lago)}
 @media(max-width:860px){.lema-duo{grid-template-columns:minmax(0,1fr)}.lema-duo .foto{height:62vw;min-height:300px}}
+
+.tipo .tipo-t{font:400 clamp(26px,2.6vw,34px)/1.15 var(--serif);color:var(--honda);margin:0}
+.tipo .tipo-sub{margin:8px 0 0;font:italic 400 16px/1.4 var(--serif);color:var(--lago)}
