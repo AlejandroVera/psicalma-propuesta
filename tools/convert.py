@@ -181,6 +181,7 @@ def load(page):
             if img.get(a, "").startswith("img/"):
                 img[a] = WP + img[a][4:].replace("/", "-")
     for a in soup.find_all("a", href=True):
+        if a["href"].startswith("http://linkedin.com"): a["href"] = a["href"].replace("http://linkedin.com", "https://www.linkedin.com")
         h = a["href"]; base_, _, frag = h.partition("#")
         if base_ in LINKS: a["href"] = LINKS[base_] + (("#" + frag) if frag else "")
         elif h.startswith("#") and page != "index.html": pass
@@ -567,6 +568,7 @@ def convert(page, css_base, medias, title, ld=None):
     content = [header_widget(out, blocks, page)]
     main = out.find("main")
     for sec in main.find_all(recursive=False):
+        n0 = len(content)
         cls = sec.get("class", [])
         st = sec.get("style", "")
         bgm = re.search(r"background(?:-color)?:\s*(#[0-9A-Fa-f]{6}|rgb[^;]+)", st)
@@ -593,6 +595,8 @@ def convert(page, css_base, medias, title, ld=None):
             content.append(section([html_widget(w, blocks, extra=extra)], bg=bg))
         else:
             content.append(section([html_widget(sec, blocks)], v=(0, 0), full=True))
+        if sec.get("id") and len(content) > n0:
+            content[-1]["settings"]["_element_id"] = sec["id"]
     foot = html_widget(out.find("footer"), blocks)
     if ld:
         foot["settings"]["html"] += "".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>" for d in ld)
