@@ -103,6 +103,8 @@ def prep_css():
              "h1,h2,h3,h4,p,ul,ol,li,dl,dt,dd,figure,blockquote{padding:0;border:0}"
              "h1,h2,h3,h4{font-weight:400}a{color:inherit;text-decoration:none}")
     css += "p,li,h1,h2,h3,h4,blockquote,dd,dt,figcaption,summary{overflow-wrap:break-word}.circulo{flex:none}"
+    css += "nav li{flex:none}nav a{white-space:nowrap}.logo{flex:none}.bar .btn{white-space:nowrap;flex:none}"
+    css = css.replace(".pie-logo{display:flex;align-items:center;gap:12px;white-space:nowrap;", ".pie-logo{display:flex;align-items:center;gap:12px;")
     return reset + css
 
 
