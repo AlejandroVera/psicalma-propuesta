@@ -81,6 +81,13 @@ def prep_css():
     css = re.sub(r"\s*var\(--grano\)", "", css)
     for _ in range(3):
         css = re.sub(r"var\(--([\w-]+)\)", lambda m: vars_[m.group(1)].strip(), css)
+
+    def cmix(m):  # color-mix(in srgb,#RRGGBB N%,transparent) -> rgba
+        h, pc = m.group(1), float(m.group(2)) / 100
+        return f"rgba({int(h[0:2],16)},{int(h[2:4],16)},{int(h[4:6],16)},{pc:g})"
+    css = re.sub(r"color-mix\(in srgb,\s*#([0-9A-Fa-f]{6})\s+(\d+)%,\s*transparent\)", cmix, css)
+    for _ in range(3):
+        css = re.sub(r"var\(--([\w-]+)\)", lambda m: vars_[m.group(1)].strip(), css)
     def blk(m):
         d = m.group(1)
         n = norm_decls(d)
@@ -148,7 +155,7 @@ def pseudo_to_elements(soup, base):
         parts = [s.strip() for s in sel.split(",")]
         keep = []
         for s in parts:
-            m = re.match(r"(.*)::?(before|after)$", s)
+            m = re.match(r"(.*?)::?(before|after)$", s)
             if not m:
                 keep.append(s); continue
             host, kind = m.group(1).strip(), m.group(2)
