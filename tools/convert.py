@@ -110,7 +110,7 @@ def prep_css():
              "h1,h2,h3,h4,p,ul,ol,li,dl,dt,dd,figure,blockquote{padding:0;border:0}"
              "h1,h2,h3,h4{font-weight:400}a{color:inherit;text-decoration:none}")
     css += "p,li,h1,h2,h3,h4,blockquote,dd,dt,figcaption,summary{overflow-wrap:break-word}.circulo{flex:none}"
-    css += "nav li{flex:none}nav a{white-space:nowrap}.logo{flex:none}.bar .btn{white-space:nowrap;flex:none}"
+    css += "nav ul{gap:18px}.bar{gap:18px}nav li{flex:none}nav a{white-space:nowrap}.logo{flex:none}.bar .btn{white-space:nowrap;flex:none}"
     css = css.replace(".pie-logo{display:flex;align-items:center;gap:12px;white-space:nowrap;", ".pie-logo{display:flex;align-items:center;gap:12px;")
     return reset + css
 
@@ -533,7 +533,7 @@ def header_widget(soup, blocks, page):
     h = soup.find("header")
     for a in h.find_all("a"):
         if a.get("aria-current"): del a["aria-current"]
-        if a.get("href") == LINKS.get(page): a["aria-current"] = "page"; a["style"] = a.get("style", "") + f";border-bottom:1px solid {C['salvia']}"
+        if a.find_parent("nav") and a.get("href") == LINKS.get(page): a["aria-current"] = "page"; a["style"] = a.get("style", "") + f";border-bottom:1px solid {C['salvia']}"
     for u in h.select("ul.sub"):
         u["data-sub"] = "1"
     js = """<script>(function(){var h=document.currentScript.previousElementSibling.querySelector('header');if(!h)return;
